@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: ism-gestion
+    runtime: node
+    plan: starter
+    region: frankfurt
+    buildCommand: npm ci && npm run check
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ism-gestion-db
+          property: connectionString
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: ENC_KEY
+        generateValue: true
+      - key: SEND_MS
+        value: "20000"
+databases:
+  - name: ism-gestion-db
+    plan: basic-256mb
+    region: frankfurt
+    databaseName: ism_gestion
+    user: ism_gestion
